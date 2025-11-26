@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Navidad</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+   /* ====== FONDO GENERAL ====== */
+body {
+    margin: 0;
+    font-family: 'Arial', sans-serif;
+    background: linear-gradient(rgba(0,0,0,0.4), rgba(0,0,0,0.6)),
+                url('https://media.istockphoto.com/id/1444058432/es/vector/colecci%C3%B3n-3d-de-elemento-navide%C3%B1o-feliz-navidad-y-feliz-concepto-de-saludo-de-a%C3%B1o-nuevo.jpg?s=1024x1024&w=is&k=20&c=ojPjLJh8Lmt4lvEitb9jgwjLfVsW59HJ2HNVTzcmyEM=') no-repeat center/cover fixed;
+    color: #fff;
+}
+
+/* ====== NAVBAR ====== */
+nav {
+    background: rgba(0, 0, 0, 0.6);
+    padding: 15px;
+    backdrop-filter: blur(6px);
+    border-bottom: 2px solid #ffeb8c;
+}
+nav ul {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+}
+nav ul li a {
+    color: #ffeb8c;
+    text-decoration: none;
+    font-size: 18px;
+    font-weight: bold;
+    transition: 0.3s;
+}
+nav ul li a:hover {
+    color: #ffffff;
+    text-shadow: 0px 0px 10px #fff;
+}
+
+/* ====== TARJETAS / CONTENEDORES ====== */
+.contenedor {
+    max-width: 500px;
+    margin: 40px auto;
+    padding: 25px;
+    background: rgba(255, 255, 255, 0.15);
+    border-radius: 15px;
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    box-shadow: 0 0 25px rgba(0, 0, 0, 0.3);
+    backdrop-filter: blur(8px);
+    animation: fadeIn 1s ease-in-out;
+}
+
+/* ====== TITULOS ====== */
+h2 {
+    text-align: center;
+    color: #ffe7a1;
+    text-shadow: 0px 0px 10px #000;
+    margin-top: 0;
+    font-size: 26px;
+}
+
+/* ====== FORMULARIOS ====== */
+input, textarea {
+    width: 100%;
+    padding: 12px;
+    margin: 12px 0;
+    border-radius: 10px;
+    border: none;
+    font-size: 16px;
+    background: rgba(255,255,255,0.8);
+    outline: none;
+    transition: 0.3s;
+}
+input:focus, textarea:focus {
+    background: #fff;
+    box-shadow: 0 0 10px rgba(255,255,255,0.9);
+}
+
+/* ====== BOTONES ====== */
+button {
+    width: 100%;
+    padding: 12px;
+    background: #d62828;
+    color: white;
+    font-size: 18px;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: 0.3s;
+    font-weight: bold;
+}
+button:hover {
+    background: #f94144;
+    box-shadow: 0 0 12px #fff;
+}
+
+/* ====== SEPARADOR ====== */
+hr {
+    margin: 50px auto;
+    width: 80%;
+    height: 2px;
+    background: #ffeb8c;
+    border: none;
+    border-radius: 10px;
+    box-shadow: 0px 0px 10px #ffeb8c;
+}
+
+/* ====== ANIMACION ====== */
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* ====== RESPONSIVE ====== */
+@media (max-width: 600px) {
+    nav ul {
+        flex-direction: column;
+        gap: 10px;
+    }
+
+
+</style>
+</head>
+<body>
+
+<!-- BARRA DE NAVEGACIÓN -->
+<nav>
+    <ul>
+        <li><a href="https://canvaslab.com/blogs/arte/la-verdadera-historia-de-santa-claus?g_acctid=846-540-7458&g_adgroupid=&g_adid=&g_adtype=none&g_campaign=PMax+-+Personalizados&g_campaignid=20557328341&g_keyword=&g_keywordid=&g_network=x&utm_source=google_ad&utm_campaign=20557328341&utm_medium=&utm_content=&gad_source=1&gad_campaignid=20557329778&gbraid=0AAAAADEna0uk75-FchOAXYnzA5LFkwO1k&gclid=EAIaIQobChMI_brDmL-QkQMVxh9ECB2wSjbsEAAYASAAEgIZ4PD_BwE">Historia de Santa</a></li>
+        <li><a href="https://es.wikipedia.org/wiki/Navidad">Navidad</a></li>
+        <li><a href="https://santatracker.google.com/intl/es/">Santa claus</a></li>
+        <li><a href="https://youtu.be/7GkOTv2WvMg?si=y9uNcAgFFmgBBiG_">Video</a></li>
+
+    </ul>
+</nav>
+
+<!-- FORM VISITANTE -->
+<div class="contenedor" id="visitante">
+    <h2>👤 Registrar Visitante</h2>
+
+    <form action="guardar_visitante.php" method="POST">
+        <input type="text" name="nombre" placeholder="Nombre" required>
+        <input type="text" name="pais" placeholder="País" required>
+        <button>Guardar Visitante</button>
+    </form>
+</div>
+
+<!-- FORM CARTA NAVIDEÑA -->
+<div class="contenedor" id="carta">
+    <h2>🎄 Escribir Carta Navideña</h2>
+
+    <form action="guardar_carta.php" method="POST">
+        <input type="text" name="nombre" placeholder="Tu nombre" required>
+        <textarea name="mensaje" rows="4" placeholder="Escribe tu carta..." required></textarea>
+        <button>Enviar Carta</button>
+    </form>
+</div>
+
+</body>
+</html>
